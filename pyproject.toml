@@ -1,0 +1,15 @@
+[project]
+name = "comfyui-extra-api-offline"
+description = "Offline-ready, memory-guarded repackaging of comfyui_extra_api with zero startup pip/network side effects and preflight RAM/VRAM OOM guards."
+version = "0.1.1"
+license = { file = "LICENSE" }
+dependencies = []
+
+[project.urls]
+Repository = "https://github.com/allenflux/comfyui-extra-api-offline"
+Upstream = "https://github.com/injet-zhou/comfyui_extra_api"
+
+[tool.comfy]
+PublisherId = "thirdparty"
+DisplayName = "comfyui_extra_api (Offline)"
+Icon = ""

@@ -1,25 +1,20 @@
-# comfyui extra api
+<h1 align="center"><img width="100%" src="docs-cn/art/header.svg" alt="Extra API · 通过接口读取成图中保存的生成参数"></h1>
+
+<p align="center"><a href="#catalog"><img src="docs-cn/art/catalog.svg" alt="节点索引" width="144"></a>　<a href="#install"><img src="docs-cn/art/setup.svg" alt="安装指南" width="144"></a></p>
 
 向外部应用提供 Checkpoint 与 LoRA 列表、输出图片查询及 PNG 元数据读取接口。SimpleGenImageInterface 可把一次生成请求拆成提示词、尺寸、采样参数、图像和蒙版。
 
-[节点索引](#catalog)　·　[打包说明](PACKAGING.md)　·　[许可协议](LICENSE)　·　[原版说明](#original)
-
 ## 使用示例
 
-```mermaid
-flowchart LR
-    A["查询输出图片列表"] --> B["读取目标图片"] --> C["提交图片解析请求"] --> D["查看随图保存的参数"]
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style C fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style D fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![查询输出图片列表 → 读取目标图片 → 提交图片解析请求 → 查看随图保存的参数](docs-cn/art/workflow.svg)
+
+<a name="install"></a>
 
 ## 安装与定位
 
 接口参考版本 **0.1.3**　·　**1** 个节点　·　部署基线 **Linux x86_64 / Python 3.12 / ComfyUI 0.48.1**
 
-在已配置对应 Registry 的 ComfyUI 环境中，使用以下命令安装指定版本。`--no-deps` 会跳过依赖安装，运行时使用镜像和包内提供的依赖。
+配置好对应的 Registry 后，执行以下命令。`--no-deps` 会跳过依赖安装，运行时使用镜像和包内提供的依赖。
 
 ```bash
 comfy node install comfyui-extra-api-offline@0.1.3 --mode local --no-deps --exit-on-fail
@@ -31,7 +26,7 @@ comfy node install comfyui-extra-api-offline@0.1.3 --mode local --no-deps --exit
 
 ## 节点索引
 
-点击节点名查看接线图。蓝色表示必填项，橙色表示可选项，绿色表示输出。`COMBO` 表示下拉选择。端口较多时，图中每组展示前四项，完整顺序见图下方的表格。
+点击节点名查看接线图。实线表示必填输入或输出，虚线表示可选输入。`COMBO` 表示下拉选择。端口较多时，图中每组展示前四项，完整顺序见图下方的表格。
 
 | 节点接线图 | 工作流 class_type | 必填 / 可选 | 输出类型 |
 |:---|:---|---:|:---|
@@ -43,15 +38,7 @@ comfy node install comfyui-extra-api-offline@0.1.3 --mode local --no-deps --exit
 
 工作流标识 `SimpleGenImageInterface`　·　菜单 `extrapi`
 
-```mermaid
-flowchart LR
-    N["Simple Gen Image Interface"]
-    A["model · COMBO<br/>prompt · STRING<br/>negative_prompt · STRING<br/>width · INT<br/>另有 8 项"] -->|必填| N
-    N -->|输出| Z["model · STRING<br/>prompt · STRING<br/>negative_prompt · STRING<br/>width · INT<br/>另有 9 项"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Simple Gen Image Interface · 接线图](docs-cn/art/node-001.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -80,6 +67,10 @@ flowchart LR
 | 输出 11 | `denoise` | `FLOAT` | 浮点数 |
 | 输出 12 | `image` | `IMAGE` | 图像批次 |
 | 输出 13 | `mask` | `MASK` | 遮罩 |
+
+## 参考资料
+
+[打包说明](PACKAGING.md)　 / 　[许可协议](LICENSE)　 / 　[原版说明](#original)
 
 <a name="original"></a>
 
